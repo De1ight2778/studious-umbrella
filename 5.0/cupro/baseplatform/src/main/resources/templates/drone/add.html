@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加无人机</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}">
+    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
+    <style>
+        body { padding-top: 60px; }
+        .container { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="/drone/">无人机信息管理系统</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="/drone/">首页</a></li>
+                    <li class="active"><a href="/drone/add">添加无人机</a></li>
+                    <li><a href="/droneType/">类型管理</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>添加无人机</h1>
+        </div>
+
+        <form th:action="@{/drone/add}" th:object="${drone}" method="post">
+            <div class="form-group">
+                <label for="name">名称</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="model">型号</label>
+                <input type="text" class="form-control" id="model" name="model" required>
+            </div>
+            <div class="form-group">
+                <label for="manufacturer">制造商</label>
+                <input type="text" class="form-control" id="manufacturer" name="manufacturer" required>
+            </div>
+            <div class="form-group">
+                <label for="flightTime">飞行时间（分钟）</label>
+                <input type="number" class="form-control" id="flightTime" name="flightTime" required>
+            </div>
+            <div class="form-group">
+                <label for="maxSpeed">最大速度（km/h）</label>
+                <input type="number" class="form-control" id="maxSpeed" name="maxSpeed" required>
+            </div>
+            <div class="form-group">
+                <label for="weight">重量（kg）</label>
+                <input type="number" step="0.01" class="form-control" id="weight" name="weight" required>
+            </div>
+            <div class="form-group">
+                <label for="payload">有效载荷（kg）</label>
+                <input type="number" step="0.01" class="form-control" id="payload" name="payload" required>
+            </div>
+            <div class="form-group">
+                <label for="status">状态</label>
+                <select class="form-control" id="status" name="status">
+                    <option value="可用">可用</option>
+                    <option value="维护中">维护中</option>
+                    <option value="故障">故障</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a href="/drone/" class="btn btn-default">取消</a>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="text-muted text-center">© 2026 无人机信息管理系统</p>
+        </div>
+    </footer>
+</body>
+</html>

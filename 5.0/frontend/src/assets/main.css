@@ -1,0 +1,39 @@
+/* 页面整体背景色与最小高度（撑满视口） */
+body {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+}
+
+/* 导航栏标题加粗 */
+.navbar-brand {
+  font-weight: 600;
+}
+
+/* 卡片轻微阴影 */
+.card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* 表头不换行，避免列名折行 */
+.table th {
+  white-space: nowrap;
+}
+
+/* AI 来源标签的紫色背景 */
+.badge-ai {
+  background-color: #6f42c1;
+}
+
+/* 登录页垂直水平居中容器 */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 登录卡片最大宽度 */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}

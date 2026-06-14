@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS sys_user (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    username    VARCHAR(64)  NOT NULL UNIQUE,
+    password    VARCHAR(128) NOT NULL,
+    salt        VARCHAR(64)  NOT NULL,
+    nickname    VARCHAR(64),
+    status      INTEGER      DEFAULT 1,
+    create_time DATETIME     DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS drone_info (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    name            VARCHAR(128) NOT NULL,
+    serial_number   VARCHAR(64)  NOT NULL UNIQUE,
+    model           VARCHAR(64),
+    manufacturer    VARCHAR(128),
+    max_flight_time INTEGER,
+    max_range_km    DECIMAL(10, 2),
+    max_altitude_m  INTEGER,
+    weight_kg       DECIMAL(10, 2),
+    camera_spec     VARCHAR(256),
+    battery_type    VARCHAR(64),
+    status          VARCHAR(32)  DEFAULT 'ACTIVE',
+    ai_generated    INTEGER      DEFAULT 0,
+    remark          VARCHAR(512),
+    create_time     DATETIME     DEFAULT CURRENT_TIMESTAMP,
+    update_time     DATETIME     DEFAULT CURRENT_TIMESTAMP
+);

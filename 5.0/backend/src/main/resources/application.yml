@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  profiles:
+    active: sqlite
+  application:
+    name: drone-management
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.drone.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# AI 属性生成（可配置外部 API，未配置时使用内置规则引擎）
+drone:
+  ai:
+    enabled: true
+    # 可选：OpenAI 兼容接口，留空则使用本地规则生成
+    api-url:
+    api-key:
+
+logging:
+  level:
+    com.drone: DEBUG
+    com.drone.interceptor: INFO

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.md.basePlatform.repository.DroneMapper">
+    <!-- 插入无人机信息 -->
+    <insert id="insert" parameterType="Drone">
+        INSERT INTO drone (
+            name, model, manufacturer, flight_time, max_speed, 
+            weight, payload, status, ai_attributes, created_at, updated_at
+        ) VALUES (
+            #{name}, #{model}, #{manufacturer}, #{flightTime}, #{maxSpeed}, 
+            #{weight}, #{payload}, #{status}, #{aiAttributes}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+        )
+    </insert>
+
+    <!-- 更新无人机信息 -->
+    <update id="update" parameterType="Drone">
+        UPDATE drone SET
+            name = #{name},
+            model = #{model},
+            manufacturer = #{manufacturer},
+            flight_time = #{flightTime},
+            max_speed = #{maxSpeed},
+            weight = #{weight},
+            payload = #{payload},
+            status = #{status},
+            ai_attributes = #{aiAttributes},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除无人机信息 -->
+    <delete id="delete" parameterType="Long">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+
+    <!-- 根据ID查询无人机信息 -->
+    <select id="selectById" parameterType="Long" resultType="Drone">
+        SELECT * FROM drone WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有无人机信息 -->
+    <select id="selectAll" resultType="Drone">
+        SELECT * FROM drone ORDER BY created_at DESC
+    </select>
+
+    <!-- 根据条件查询无人机信息 -->
+    <select id="selectByCondition" parameterType="Map" resultType="Drone">
+        SELECT * FROM drone
+        <bind name="pattern" value="'%' + name + '%'"/>
+        WHERE (name LIKE #{pattern} OR model LIKE #{pattern} OR manufacturer LIKE #{pattern})
+        ORDER BY created_at DESC
+    </select>
+</mapper>

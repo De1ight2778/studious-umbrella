@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drone.mapper.DroneMapper">
+
+    <resultMap id="BaseResultMap" type="com.drone.entity.DroneInfo">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="serial_number" property="serialNumber"/>
+        <result column="model" property="model"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="max_flight_time" property="maxFlightTime"/>
+        <result column="max_range_km" property="maxRangeKm"/>
+        <result column="max_altitude_m" property="maxAltitudeM"/>
+        <result column="weight_kg" property="weightKg"/>
+        <result column="camera_spec" property="cameraSpec"/>
+        <result column="battery_type" property="batteryType"/>
+        <result column="status" property="status"/>
+        <result column="ai_generated" property="aiGenerated"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, serial_number, model, manufacturer, max_flight_time, max_range_km,
+        max_altitude_m, weight_kg, camera_spec, battery_type, status, ai_generated,
+        remark, create_time, update_time
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone_info (name, serial_number, model, manufacturer, max_flight_time,
+            max_range_km, max_altitude_m, weight_kg, camera_spec, battery_type, status,
+            ai_generated, remark, create_time, update_time)
+        VALUES (#{name}, #{serialNumber}, #{model}, #{manufacturer}, #{maxFlightTime},
+            #{maxRangeKm}, #{maxAltitudeM}, #{weightKg}, #{cameraSpec}, #{batteryType},
+            #{status}, #{aiGenerated}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateById">
+        UPDATE drone_info SET
+            name = #{name},
+            serial_number = #{serialNumber},
+            model = #{model},
+            manufacturer = #{manufacturer},
+            max_flight_time = #{maxFlightTime},
+            max_range_km = #{maxRangeKm},
+            max_altitude_m = #{maxAltitudeM},
+            weight_kg = #{weightKg},
+            camera_spec = #{cameraSpec},
+            battery_type = #{batteryType},
+            status = #{status},
+            remark = #{remark},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM drone_info WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM drone_info WHERE id = #{id}
+    </select>
+
+    <select id="selectBySerialNumber" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM drone_info WHERE serial_number = #{serialNumber}
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM drone_info
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE #{keyword}
+                OR serial_number LIKE #{keyword}
+                OR model LIKE #{keyword})
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countPage" resultType="long">
+        SELECT COUNT(*) FROM drone_info
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE #{keyword}
+                OR serial_number LIKE #{keyword}
+                OR model LIKE #{keyword})
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无人机详情</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}">
+    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
+    <style>
+        body { padding-top: 60px; }
+        .container { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="/drone/">无人机信息管理系统</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="/drone/">首页</a></li>
+                    <li><a href="/drone/add">添加无人机</a></li>
+                    <li><a href="/droneType/">类型管理</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>无人机详情</h1>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <table class="table table-striped">
+                    <tr>
+                        <td><strong>ID:</strong></td>
+                        <td th:text="${drone.id}"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>名称:</strong></td>
+                        <td th:text="${drone.name}"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>型号:</strong></td>
+                        <td th:text="${drone.model}"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>制造商:</strong></td>
+                        <td th:text="${drone.manufacturer}"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>飞行时间:</strong></td>
+                        <td th:text="${drone.flightTime} + ' 分钟'"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>最大速度:</strong></td>
+                        <td th:text="${drone.maxSpeed} + ' km/h'"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>重量:</strong></td>
+                        <td th:text="${drone.weight} + ' kg'"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>有效载荷:</strong></td>
+                        <td th:text="${drone.payload} + ' kg'"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>状态:</strong></td>
+                        <td th:text="${drone.status}"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="panel-footer">
+                <a href="/drone/" class="btn btn-default">返回列表</a>
+                <a th:href="@{/drone/edit/{id}(id=${drone.id})}" class="btn btn-primary">编辑</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="text-muted text-center">© 2026 无人机信息管理系统</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/drone.db
+    username:
+    password:
+    druid:
+      initial-size: 1
+      min-idle: 1
+      max-active: 10
+      validation-query: SELECT 1
